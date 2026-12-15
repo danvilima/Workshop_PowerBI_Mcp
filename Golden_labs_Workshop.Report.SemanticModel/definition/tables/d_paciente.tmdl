@@ -1,0 +1,80 @@
+table d_paciente
+	lineageTag: 4574a51a-22cf-4614-b2bf-c3663cfb270c
+
+	column 'ID Paciente'
+		dataType: string
+		lineageTag: 96f9bed2-bf6e-453f-95c4-c5a9e9fe3b3b
+		summarizeBy: none
+		sourceColumn: ID Paciente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Nascimento'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2a0d3e80-faa0-4372-b289-e25cf2838dd7
+		summarizeBy: none
+		sourceColumn: Data de Nascimento
+
+		variation Variation
+			isDefault
+			relationship: e5e593c6-f26d-405a-b20f-b52a75a11a2e
+			defaultHierarchy: LocalDateTable_ee63979f-6ed0-4281-82e2-7da4d39e7629.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sexo
+		dataType: string
+		lineageTag: 7ae393c1-ad24-4ff3-ba81-af31bec0b4ff
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: 608b216b-1eb6-4532-8f30-2612440e2186
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: 4439e5f2-68dc-4492-8fb6-33ed6993c5b2
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: b00c1f03-45a8-4e0a-ab69-5a062e2ca1fa
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Cadastro'
+		dataType: int64
+		formatString: 0
+		lineageTag: fb55a884-f7fc-4869-a7b6-3d2632d8aa43
+		summarizeBy: sum
+		sourceColumn: Data de Cadastro
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_paciente = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\Usuario\Documents\Power BI\Workshop\workshop_Powerbi_IA\02.Dataset\d_paciente.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Paciente", type text}, {"Data de Nascimento", type date}, {"Sexo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"UF", type text}, {"Data de Cadastro", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

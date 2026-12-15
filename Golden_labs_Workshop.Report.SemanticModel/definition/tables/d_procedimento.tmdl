@@ -1,0 +1,107 @@
+table d_procedimento
+	lineageTag: 451ab0bd-86e3-4c2b-9242-2fc7a281c18a
+
+	column 'ID Procedimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: aca5ea5c-5d53-42b5-9db3-80ba378c91f2
+		summarizeBy: none
+		sourceColumn: ID Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Procedimento
+		dataType: string
+		lineageTag: 24a285fa-eafd-44b5-ac7e-db0a0cdeebfc
+		summarizeBy: none
+		sourceColumn: Procedimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Código Interno'
+		dataType: string
+		lineageTag: 0d97ca68-266a-4dd4-bd76-a53ca9c255ee
+		summarizeBy: none
+		sourceColumn: Código Interno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Setor
+		dataType: string
+		lineageTag: e7a5d71c-0647-4a49-9947-87b2eb16e6d6
+		summarizeBy: none
+		sourceColumn: Setor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Material Biológico'
+		dataType: string
+		lineageTag: 1c0ba0cd-6180-4a51-97c4-b878ee49df9a
+		summarizeBy: none
+		sourceColumn: Material Biológico
+
+		annotation SummarizationSetBy = Automatic
+
+	column Jejum
+		dataType: string
+		lineageTag: eab43e2b-86db-4475-b4e8-02bb66023afe
+		summarizeBy: none
+		sourceColumn: Jejum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Prazo (dias úteis)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4738e98f-129f-4826-be43-ea680002336b
+		summarizeBy: none
+		sourceColumn: Prazo (dias úteis)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Realização
+		dataType: string
+		lineageTag: 63f4475d-67d8-4913-899d-bbd2ba02ef07
+		summarizeBy: none
+		sourceColumn: Realização
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complexidade
+		dataType: string
+		lineageTag: 0aeb533b-5b65-4924-98c1-13e3f63b3af0
+		summarizeBy: none
+		sourceColumn: Complexidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preço Particular (R$)'
+		dataType: double
+		lineageTag: 9270d77c-08c0-4bc5-ba35-7e07b6f1d1b1
+		summarizeBy: none
+		sourceColumn: Preço Particular (R$)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Status
+		dataType: string
+		lineageTag: 92e3d70c-cc89-4217-8915-ca792c39e6f3
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_procedimento = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\Usuario\Documents\Power BI\Workshop\workshop_Powerbi_IA\02.Dataset\d_procedimento.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Procedimento", Int64.Type}, {"Procedimento", type text}, {"Código Interno", type text}, {"Setor", type text}, {"Material Biológico", type text}, {"Jejum", type text}, {"Prazo (dias úteis)", Int64.Type}, {"Realização", type text}, {"Complexidade", type text}, {"Preço Particular (R$)", type number}, {"Status", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,58 @@
+table f_meta
+	lineageTag: 239c9e3c-8a8e-4453-8f9a-d16f554b302a
+
+	column Mês
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f6130b57-a5f6-4fb4-b205-19fa2ac046a7
+		summarizeBy: none
+		sourceColumn: Mês
+
+		variation Variation
+			isDefault
+			relationship: 8831d322-01c8-4239-a73c-3655eb1ca1a3
+			defaultHierarchy: LocalDateTable_d5dc7d6f-ac08-470a-8b6e-324beae9b479.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e9cf22b-1fce-4e62-a1f9-fb1295e56b92
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Faturamento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 242592ee-78ce-435a-b979-726818121e75
+		summarizeBy: sum
+		sourceColumn: Meta Faturamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meta Atendimentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: b3e5bedc-62c0-40b5-b5db-13bba30bf474
+		summarizeBy: sum
+		sourceColumn: Meta Atendimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	partition f_meta = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\Usuario\Documents\Power BI\Workshop\workshop_Powerbi_IA\02.Dataset\f_meta.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Mês", type date}, {"ID Unidade", Int64.Type}, {"Meta Faturamento", Int64.Type}, {"Meta Atendimentos", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

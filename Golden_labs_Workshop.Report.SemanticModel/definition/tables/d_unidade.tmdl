@@ -1,0 +1,88 @@
+table d_unidade
+	lineageTag: eeaf6767-1295-46e5-bcbd-942adc71b0af
+
+	column 'ID Unidade'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ed4d00b-518b-4c4e-9104-c476c2adead4
+		summarizeBy: none
+		sourceColumn: ID Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: 88afd475-5a5c-411c-855f-d7fd2086b245
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: string
+		lineageTag: 7eeb040a-a8da-429d-a6c8-d8880caa3a9c
+		summarizeBy: none
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bairro
+		dataType: string
+		lineageTag: 950bffac-0096-4432-8b82-39d598e3581b
+		summarizeBy: none
+		sourceColumn: Bairro
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cidade
+		dataType: string
+		lineageTag: fe4474ff-0909-4046-a104-47083a0dbf1e
+		summarizeBy: none
+		sourceColumn: Cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 653cd8d0-4713-4495-a264-dc021f1edc95
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data de Inauguração'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3f03835f-7abd-4a71-8e19-98fc40eb4213
+		summarizeBy: none
+		sourceColumn: Data de Inauguração
+
+		variation Variation
+			isDefault
+			relationship: aa474e83-3e86-41dc-8a4f-0b8cae761ac1
+			defaultHierarchy: LocalDateTable_dea35cf8-8572-43a1-bb6a-fe54ce58fcdc.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: d8ee88c1-6bda-4360-8e85-21adbf6b55c4
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_unidade = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents("C:\Users\Usuario\Documents\Power BI\Workshop\workshop_Powerbi_IA\02.Dataset\d_unidade.csv"),[Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID Unidade", Int64.Type}, {"Unidade", type text}, {"Tipo", type text}, {"Bairro", type text}, {"Cidade", type text}, {"Zona", type text}, {"Data de Inauguração", type date}, {"Status", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
